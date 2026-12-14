@@ -12,6 +12,8 @@ public class ClientInput {
     public interface Runtime {
         boolean gameFocused();
 
+        boolean screenOpen();
+
         int uiInput(ClientInputEvent event, int unchanged);
 
         void friendClick();
@@ -30,11 +32,11 @@ public class ClientInput {
     }
 
     public static int routeGuiInput(ClientInputEvent event, int unchanged, ModuleRegistry registry,
-                                    Module gui, int allowKeyboard, UIInputConsumer consumer) {
+                                    Module gui, int allowKeyboard, boolean screenOpen, UIInputConsumer consumer) {
         if (gui.isEnabled() && consumer.consume(event) != 0) {
             return 1;
         }
-        if (event.type == 2 && event.state == 1 && event.key != 0) {
+        if (!screenOpen && event.type == 2 && event.state == 1 && event.key != 0) {
             if (unchanged == 0 && event.key == gui.keybind()) {
                 registry.queueModuleChange(gui, (gui.isEnabled() ? 0 : 1));
                 return 1;
@@ -67,7 +69,7 @@ public class ClientInput {
         }
         int consumed = runtime.uiInput(event, unchanged);
         if (consumed == 0 && unchanged == 0 && event.type == 2 && event.key != 0) {
-            if (runtime.gameFocused() && flags.guiEnabled() == 0) {
+            if (runtime.gameFocused() && flags.guiEnabled() == 0 && !runtime.screenOpen()) {
                 if (flags.friendsEnabled() == 1 && event.type == 2 && event.state == 1 && event.key == 3) {
                     runtime.friendClick();
                 }

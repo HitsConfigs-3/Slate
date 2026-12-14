@@ -13,7 +13,6 @@
     "client.entity.MixinLocalClientPlayerEntity",
     "client.MixinMinecraft",
     "client.network.MixinClientPlayNetworkHandler",
-    "client.render.MixinPlayerRenderer",
     "client.input.MixinKeyboard",
     "client.input.MixinMouse",
     "client.window.sdl.MixinDisplaySdl",

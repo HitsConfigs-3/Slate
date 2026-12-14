@@ -1,5 +1,6 @@
 package yt.ren.slate.mixin.client.render;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.render.entity.LivingEntityRenderer;
@@ -10,6 +11,12 @@ import yt.ren.slate.hook.ClientHooks;
 
 @Mixin(LivingEntityRenderer.class)
 public abstract class MixinLivingEntityRenderer {
+    @WrapMethod(method = "render(Lnet/minecraft/entity/living/LivingEntity;DDDFF)V")
+    private void slate$chams(LivingEntity entity, double x, double y, double z, float yaw, float partial,
+                             Operation<Void> original) {
+        ClientHooks.renderEntity(entity, () -> original.call(entity, x, y, z, yaw, partial));
+    }
+
     @WrapOperation(method = {"renderNameTag(Lnet/minecraft/entity/living/LivingEntity;DDD)V",
             "shouldRenderNameTag(Lnet/minecraft/entity/Entity;)Z"},
             at = @At(value = "INVOKE",

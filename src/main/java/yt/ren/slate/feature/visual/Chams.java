@@ -19,6 +19,27 @@ public class Chams extends Module {
     }
 
     @Override
+    protected void onEnable() {
+        applyArgentumCompat();
+    }
+
+    /**
+     * Argentum culls/instances entities before they reach the renderer, which defeats chams. Disable those features
+     * for compatibility (no-op when Argentum is not installed).
+     */
+    private static void applyArgentumCompat() {
+        try {
+            Class<?> argentum = Class.forName("dev.rdh.argentum.impl.Argentum");
+            Object config = argentum.getField("CONFIG").get(null);
+            if (config != null) {
+                config.getClass().getField("entityCulling").setBoolean(config, false);
+                config.getClass().getField("entityInstancing").setBoolean(config, false);
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+
+    @Override
     public void layout(SettingsWidgets w) {
         w.heading("Main");
         w.show(hideFriendlies);

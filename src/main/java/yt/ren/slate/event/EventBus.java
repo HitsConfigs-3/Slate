@@ -1,6 +1,5 @@
 package yt.ren.slate.event;
 
-import yt.ren.slate.event.Event;
 import yt.ren.slate.module.Module;
 
 import java.util.ArrayList;

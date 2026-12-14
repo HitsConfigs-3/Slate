@@ -1,6 +1,5 @@
 package yt.ren.slate.feature.movement;
 
-import yt.ren.slate.aim.AimRandom;
 import yt.ren.slate.core.ClientGameContext;
 import yt.ren.slate.core.ClientRuntime;
 import yt.ren.slate.event.EventTypes;
@@ -23,12 +22,10 @@ public class FastAccel extends Module {
     private final BooleanSetting requireWeapon = register("require_weapon", new BooleanSetting("Holding weapon", 0, 0));
 
     private final ClientRuntime runtime;
-    private final AimRandom random;
 
     public FastAccel(ClientRuntime runtime) {
         super(ModuleId.FAST_ACCEL, "Fast Accel", "Speeds up acceleration.", Category.MOVEMENT);
         this.runtime = runtime;
-        this.random = runtime.random;
     }
 
     @Override

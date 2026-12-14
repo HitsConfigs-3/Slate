@@ -28,6 +28,7 @@ import yt.ren.slate.module.Module;
 import yt.ren.slate.module.ModuleId;
 import yt.ren.slate.module.ModuleList;
 import yt.ren.slate.module.ModuleRegistry;
+import yt.ren.slate.module.Trait;
 import yt.ren.slate.net.ChannelBridge;
 import yt.ren.slate.render.DrawList;
 import yt.ren.slate.setting.SettingLists;
@@ -149,6 +150,7 @@ public class ClientRuntime {
         configuration.captureDefaults();
         profileKeys = new KeyBindings((value, key, state) -> handleProfileBinding((byte[]) value, key, state), null, 0);
         moduleKeys = new KeyBindings((value, key, state) -> handleModuleBinding((Module) value, state), null, 1);
+        configuration.loadGlobalFile();
     }
 
     public void changeModuleBinding(Module module, int key) {
@@ -156,6 +158,9 @@ public class ClientRuntime {
         module.setKeybind(key);
         moduleKeys.insert(key, module);
         registry.post(EventTypes.BINDING, new BindingEvent(registry, module));
+        if (module.has(Trait.GLOBAL) && configuration != null && !configuration.isLoading()) {
+            configuration.saveGlobalFile();
+        }
     }
 
     public int handleProfileBinding(byte[] name, int key, int state) {
@@ -253,10 +258,15 @@ public class ClientRuntime {
                     }
 
                     @Override
+                    public boolean screenOpen() {
+                        return Minecraft.getInstance().screen != null;
+                    }
+
+                    @Override
                     public int uiInput(ClientInputEvent input, int unchanged) {
                         return ClientInput.routeGuiInput(input, unchanged, registry,
                                 module(ModuleId.GUI),
-                                (gui.allowsInput() ? 1 : 0), guiInput);
+                                (gui.allowsInput() ? 1 : 0), screenOpen(), guiInput);
                     }
 
                     @Override

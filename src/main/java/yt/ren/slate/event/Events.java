@@ -2,7 +2,6 @@ package yt.ren.slate.event;
 
 import net.minecraft.world.World;
 import yt.ren.slate.core.ClientGameContext;
-import yt.ren.slate.event.Event;
 import yt.ren.slate.module.Module;
 import yt.ren.slate.render.DrawList;
 import yt.ren.slate.util.math.Vec3;

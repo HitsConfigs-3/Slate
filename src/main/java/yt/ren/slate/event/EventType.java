@@ -1,7 +1,5 @@
 package yt.ren.slate.event;
 
-import yt.ren.slate.event.Event;
-
 public final class EventType<E extends Event> {
     private final int id;
     private final String name;

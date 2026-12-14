@@ -100,7 +100,7 @@ public class Module {
         return enabled;
     }
 
-    void markEnabled(boolean value) {
+    public void markEnabled(boolean value) {
         enabled = value;
     }
 

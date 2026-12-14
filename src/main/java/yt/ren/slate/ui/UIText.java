@@ -45,4 +45,16 @@ public class UIText {
         int index = key - 1;
         return Integer.compareUnsigned(index, 103) < 0 ? KEY_NAMES[index] : UNKNOWN_KEY;
     }
+
+    public static int keyIndexByName(String name) {
+        if (name == null || name.isEmpty() || name.equalsIgnoreCase("NONE")) {
+            return 0;
+        }
+        for (int i = 0; i < KEY_NAME_TEXT.length; ++i) {
+            if (KEY_NAME_TEXT[i].equalsIgnoreCase(name)) {
+                return i + 1;
+            }
+        }
+        return 0;
+    }
 }

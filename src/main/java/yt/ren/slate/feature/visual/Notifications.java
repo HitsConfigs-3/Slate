@@ -56,6 +56,7 @@ public class Notifications extends Module {
     public Notifications(ClientRuntime runtime) {
         super(ModuleId.NOTIFICATIONS, "Notifications", "Informs you when certain actions are performed.", Category.VISUAL);
         traits(Trait.NO_KEYBIND, Trait.NO_TOGGLE, Trait.HIDDEN);
+        markEnabled(true);
         this.runtime = runtime;
         for (int i = 0; i < entries.length; ++i) {
             entries[i] = new Entry();
@@ -221,6 +222,7 @@ public class Notifications extends Module {
         }
         UIDrawing drawing = (UIDrawing) event.surface;
         VectorContext vector = drawing.vector;
+        drawing.selectFont(0);
         vector.setFontSize(14.0f);
         if (count != 0) {
             float y = 12.0f;

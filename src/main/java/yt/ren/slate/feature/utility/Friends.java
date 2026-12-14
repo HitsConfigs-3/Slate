@@ -32,14 +32,12 @@ public class Friends extends Module {
     private final BooleanSetting middleClickAdd = register("middle_click_add", new BooleanSetting("Middle-click to add", 0, 0));
     private final ListSetting friendsSetting = register("friends", new ListSetting("Friends", "Enter friend username", 0));
 
-    private final ClientRuntime runtime;
     private final CompactList<FriendEntry> friends;
 
     public Friends(ClientRuntime runtime) {
         super(ModuleId.FRIENDS, "Friends", "Lets you mark other players as friendly.", Category.UTILITY);
         traits(Trait.HIDDEN, Trait.GLOBAL);
         friendsSetting.attachStorage(runtime.lists.friendsStorage());
-        this.runtime = runtime;
         this.friends = runtime.lists.friends;
     }
 

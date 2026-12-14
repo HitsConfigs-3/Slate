@@ -77,7 +77,6 @@ public class NameTags extends Module {
         PlayerEntity entity;
         String label;
         int width;
-        float previousDistance;
         float currentDistance;
         int equipmentCount;
         final Equipment[] equipment = new Equipment[5];
@@ -305,7 +304,6 @@ public class NameTags extends Module {
             itemRenderer = c.client.itemRenderer;
         }
         Vec3 local = new Vec3(c.player.x, c.player.y, c.player.z);
-        Vec3 previousLocal = new Vec3(c.player.lastX, c.player.lastY, c.player.lastZ);
         List<PlayerEntity> list = c.world.players;
         TextRenderer font = c.client.getEntityRenderDispatcher().textRenderer;
         if (font == null) {
@@ -336,7 +334,6 @@ public class NameTags extends Module {
                             entry.previous = previous;
                             entry.entity = entity;
                             entry.currentDistance = rootFloat((float) squared);
-                            entry.previousDistance = (float) Geometry.distance(previousLocal, entry.previous);
                             entry.label = label;
                             entry.width = font.getWidth(label);
                             entry.equipmentCount = 0;

@@ -1,10 +1,12 @@
 package yt.ren.slate.config.profile;
 
 import yt.ren.slate.config.SettingsConfig;
+import yt.ren.slate.input.InputPump;
 import yt.ren.slate.module.Module;
 import yt.ren.slate.module.ModuleRegistry;
 import yt.ren.slate.module.Trait;
 import yt.ren.slate.ui.SettingsWidgets;
+import yt.ren.slate.ui.UIText;
 import yt.ren.slate.util.math.Sse;
 import yt.ren.slate.util.option.Json;
 
@@ -17,9 +19,20 @@ public class ProfileConfiguration {
 
     public byte[] activeName;
 
+    /**
+     * Set while a configuration is being read. Applying a keybind goes through
+     * {@link ModuleRegistry#context}, which saves the global file; doing that in the middle of a load would
+     * overwrite the file with the values that have not been loaded yet.
+     */
+    private boolean loading;
+
     public ProfileConfiguration(ModuleRegistry modules, ProfileFiles files) {
         this.modules = modules;
         this.files = files;
+    }
+
+    public boolean isLoading() {
+        return loading;
     }
 
     private static byte[] b(String text) {
@@ -35,11 +48,39 @@ public class ProfileConfiguration {
     }
 
     public static int readBind(Json value) {
+        if (value == null) {
+            return 0;
+        }
+        if (Json.isString(value) && value.text != null) {
+            String name = new String(value.text, StandardCharsets.UTF_8).trim();
+            int code = UIText.keyIndexByName(name);
+            if (code != 0) {
+                return code;
+            }
+            try {
+                int lwjglKey = org.lwjgl.input.Keyboard.getKeyIndex(name.toUpperCase());
+                if (lwjglKey > 0) {
+                    int mapped = InputPump.lwjglToInternal(lwjglKey);
+                    if (mapped > 0) return mapped;
+                }
+            } catch (Throwable ignored) {
+            }
+            return 0;
+        }
         if (!Json.isNumber(value)) {
             return 0;
         }
         int converted = (int) Sse.cvttsd2si64(value.number + 0.5);
-        return Integer.compareUnsigned(converted - 104, 0xffffff99) >= 0 ? converted : 0;
+        if (converted >= 1 && converted <= 103) {
+            return converted;
+        }
+        if (converted > 0 && converted < 256) {
+            int code = InputPump.lwjglToInternal(converted);
+            if (code > 0 && code <= 103) {
+                return code;
+            }
+        }
+        return 0;
     }
 
     boolean loadModule(Json root, Module module) {
@@ -97,24 +138,29 @@ public class ProfileConfiguration {
         if (root == null) {
             return;
         }
-        for (Module module : modules.all) {
-            if (module.has(Trait.GLOBAL)) {
-                if (loadModule(root, module)) {
-                    return;
-                }
-            }
-        }
-        Json bindings = Json.member(root, "profile_binds");
-        if (Json.isArray(bindings)) {
-            for (Json item = bindings.child; item != null; item = item.next) {
-                Json name = Json.member(item, "name");
-                if (Json.isString(name) && name.text != null) {
-                    ProfileRegistry.Entry profile = profiles.find(name.text);
-                    if (profile != null) {
-                        profile.bindCode = readBind(Json.member(item, "bind"));
+        loading = true;
+        try {
+            for (Module module : modules.all) {
+                if (module.has(Trait.GLOBAL)) {
+                    if (loadModule(root, module)) {
+                        return;
                     }
                 }
             }
+            Json bindings = Json.member(root, "profile_binds");
+            if (Json.isArray(bindings)) {
+                for (Json item = bindings.child; item != null; item = item.next) {
+                    Json name = Json.member(item, "name");
+                    if (Json.isString(name) && name.text != null) {
+                        ProfileRegistry.Entry profile = profiles.find(name.text);
+                        if (profile != null) {
+                            profile.bindCode = readBind(Json.member(item, "bind"));
+                        }
+                    }
+                }
+            }
+        } finally {
+            loading = false;
         }
     }
 
@@ -146,12 +192,17 @@ public class ProfileConfiguration {
         if (root == null) {
             return false;
         }
-        for (Module module : modules.all) {
-            if (!module.has(Trait.GLOBAL)) {
-                if (loadModule(root, module)) {
-                    return false;
+        loading = true;
+        try {
+            for (Module module : modules.all) {
+                if (!module.has(Trait.GLOBAL)) {
+                    if (loadModule(root, module)) {
+                        return false;
+                    }
                 }
             }
+        } finally {
+            loading = false;
         }
         return true;
     }

@@ -5,7 +5,6 @@ import com.sun.management.HotSpotDiagnosticMXBean;
 import java.lang.management.ManagementFactory;
 import java.math.BigDecimal;
 
-@SuppressWarnings("unused")
 public class CrtMath {
     private static final long ABS = 0x7fffffffffffffffL;
     private static final long MANTISSA = 0xfffffffffffffL;

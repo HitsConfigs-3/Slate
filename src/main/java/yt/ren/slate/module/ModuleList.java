@@ -97,7 +97,7 @@ public class ModuleList {
         modules[ModuleId.FAST_PLACE.ordinal()] = new FastPlace(runtime);
         modules[ModuleId.FREE_LOOK.ordinal()] = new FreeLook(runtime);
         modules[ModuleId.FRIENDS.ordinal()] = new Friends(runtime);
-        modules[ModuleId.GHOST_HAND.ordinal()] = new GhostHand(runtime);
+        modules[ModuleId.GHOST_HAND.ordinal()] = new GhostHand();
         modules[ModuleId.GUI.ordinal()] = new UIModule(runtime);
         modules[ModuleId.HITBOXES.ordinal()] = new Hitboxes(runtime);
         modules[ModuleId.HIT_SELECT.ordinal()] = new HitSelect(runtime);

@@ -1,7 +1,6 @@
 package yt.ren.slate.game.attack;
 
 import net.minecraft.client.entity.living.player.RemoteClientPlayerEntity;
-import net.minecraft.client.options.GameOptions;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.living.LivingEntity;
 import net.minecraft.entity.living.player.PlayerEntity;
@@ -52,9 +51,6 @@ public class AttackPrediction {
             Vec3 point = new Vec3(hit.facePos.x, hit.facePos.y, hit.facePos.z);
             Vec3 from = origin(c);
             float factor = c.player.onGround ? c.player.speed : DEFAULT_FACTOR;
-            GameOptions options = c.client.options;
-            boolean ignored = options.forwardKey.pressed | options.backKey.pressed
-                    | options.leftKey.pressed | options.rightKey.pressed;
             Rotation rotation = new Rotation(c.player.yaw, c.player.pitch);
             float forward = c.player.forwardSpeed;
             float strafe = c.player.sidewaysSpeed;

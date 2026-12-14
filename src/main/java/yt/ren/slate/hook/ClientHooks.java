@@ -437,22 +437,30 @@ public class ClientHooks {
         return original.getAsBoolean();
     }
 
-    public static void renderPlayer(LivingEntity entity, Runnable original) {
+    public static void renderEntity(LivingEntity entity, Runnable original) {
         if (unloaded) {
+            original.run();
+            return;
+        }
+        if (!(entity instanceof PlayerEntity) || entity == Minecraft.getInstance().player) {
             original.run();
             return;
         }
         ClientRuntime runtime = rt();
         int hide = runtime.module(Chams.class).hidesFriendlies() ? 1 : 0;
-        if (runtime.module(ModuleId.CHAMS).isEnabled()
-                && !PlayerTags.has((PlayerEntity) entity, hide * 5 + 2)) {
-            GL11.glEnable(0x8037);
-            GL11.glPolygonOffset(1.0f, -3000000.0f);
+        if (!runtime.module(ModuleId.CHAMS).isEnabled()
+                || PlayerTags.has((PlayerEntity) entity, hide * 5 + 2)) {
             original.run();
-            GL11.glDisable(0x8037);
             return;
         }
-        original.run();
+        // Copy of Slinky's chams: raw GL_POLYGON_OFFSET_FILL around the model render.
+        GL11.glEnable(32823);
+        GL11.glPolygonOffset(1.0f, -3000000.0f);
+        try {
+            original.run();
+        } finally {
+            GL11.glDisable(32823);
+        }
     }
 
     public static void unloadChunk(int x, int z, Runnable original) {

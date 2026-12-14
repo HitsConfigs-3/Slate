@@ -4,7 +4,6 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.living.player.PlayerEntity;
 import net.minecraft.item.Item;
 import yt.ren.slate.core.ClientGameContext;
-import yt.ren.slate.core.ClientRuntime;
 import yt.ren.slate.event.EventTypes;
 import yt.ren.slate.game.Controls;
 import yt.ren.slate.game.HeldItem;
@@ -30,11 +29,8 @@ public class GhostHand extends Module {
     private final BooleanSetting allowUsingOther = register("allow_using_other", new BooleanSetting("Other", 1, 0));
     private final BooleanSetting requireMousePressed = register("require_mouse_pressed", new BooleanSetting("Mouse pressed", 0, 0));
 
-    private final ClientRuntime runtime;
-
-    public GhostHand(ClientRuntime runtime) {
+    public GhostHand() {
         super(ModuleId.GHOST_HAND, "Ghost Hand", "Allows interacting with blocks through entities.", Category.BLOCK);
-        this.runtime = runtime;
     }
 
     @Override

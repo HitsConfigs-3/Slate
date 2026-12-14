@@ -157,9 +157,13 @@ public class InputPump {
         }
     }
 
+    public static int lwjglToInternal(int key) {
+        return key > 0 && key < VIRTUAL_KEYS.length ? WindowInput.windowVirtualKey(VIRTUAL_KEYS[key]) : 0;
+    }
+
     private static boolean keyboard(WindowInput input, KeyEvent event) {
         int key = event.key;
-        int code = key > 0 && key < VIRTUAL_KEYS.length ? WindowInput.windowVirtualKey(VIRTUAL_KEYS[key]) : 0;
+        int code = lwjglToInternal(key);
         boolean consumed = code != 0 && input.keyEvent(code, event.state, 0);
         char character = event.character;
         if (event.state && character != 0 && !Character.isISOControl(character)) {

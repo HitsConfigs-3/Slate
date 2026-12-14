@@ -22,7 +22,6 @@ public class KeepSprint extends Module {
     private final BooleanSetting allowReduce = register("allow_reduce", new BooleanSetting("Allow reducing", 1, 0));
     private final BooleanSetting requireOnGround = register("require_on_ground", new BooleanSetting("On ground", 0, 0));
 
-    private final ClientRuntime runtime;
     private final AimRandom random;
     private Vec3 keepSavedVelocity = new Vec3(0.0, 0.0, 0.0);
     private int keepValid;
@@ -30,7 +29,6 @@ public class KeepSprint extends Module {
 
     public KeepSprint(ClientRuntime runtime) {
         super(ModuleId.KEEP_SPRINT, "Keep Sprint", "Keeps your sprint speed when attacking players.", Category.MOVEMENT);
-        this.runtime = runtime;
         this.random = runtime.random;
     }
 

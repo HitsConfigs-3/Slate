@@ -1,6 +1,5 @@
 package yt.ren.slate.feature.movement;
 
-import yt.ren.slate.aim.AimRandom;
 import yt.ren.slate.aim.rotation.RotationLifecycle;
 import yt.ren.slate.core.ClientGameContext;
 import yt.ren.slate.core.ClientRuntime;
@@ -26,13 +25,11 @@ public class Strafe extends Module {
     private final BooleanSetting requireWeapon = register("require_weapon", new BooleanSetting("Holding weapon", 0, 0));
 
     private final ClientRuntime runtime;
-    private final AimRandom random;
     private int strafeWasSprinting;
 
     public Strafe(ClientRuntime runtime) {
         super(ModuleId.STRAFE, "Strafe", "Allows faster strafing.", Category.MOVEMENT);
         this.runtime = runtime;
-        this.random = runtime.random;
     }
 
     @Override

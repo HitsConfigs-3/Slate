@@ -1,6 +1,5 @@
 package yt.ren.slate.event;
 
-import yt.ren.slate.event.Event;
 import yt.ren.slate.event.Events.BindingEvent;
 import yt.ren.slate.event.Events.BlockChangeEvent;
 import yt.ren.slate.event.Events.ClickEvent;

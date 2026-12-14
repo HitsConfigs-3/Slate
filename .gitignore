@@ -45,3 +45,6 @@ bin/
 run/
 
 slate-vk/
+
+### Local tooling ###
+opencode.json
